@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHO LUU TRU BY HPHONG</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --card-hover: #283548;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-music: #ec4899;
+            --accent-game: #3b82f6;
+            --primary: #10b981;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            margin-bottom: 6px;
+            background: linear-gradient(90deg, var(--accent-music), var(--accent-game));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .upload-box {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .upload-box h2 {
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            color: var(--primary);
+        }
+
+        .mode-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .mode-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 2fr 1fr;
+            gap: 12px;
+        }
+
+        input, select, button {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        input[type="file"] {
+            padding: 7px 10px;
+            cursor: pointer;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-game);
+        }
+
+        button.btn-add {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button.btn-add:hover {
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--text-main);
+            color: var(--bg-dark);
+            font-weight: bold;
+        }
+
+        .search-input {
+            width: 280px;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .file-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .file-card:hover {
+            background-color: var(--card-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge.music {
+            background-color: rgba(236, 72, 153, 0.2);
+            color: var(--accent-music);
+            border: 1px solid var(--accent-music);
+        }
+
+        .badge.game {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: var(--accent-game);
+            border: 1px solid var(--accent-game);
+        }
+
+        .source-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .file-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+
+        .file-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        audio {
+            width: 100%;
+            height: 38px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #cbd5e1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-download {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background-color: var(--accent-game);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-download.music-btn {
+            background-color: var(--accent-music);
+        }
+
+        .btn-delete {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background-color: #ef4444;
+            color: #fff;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 820px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>KHO LUU TRU BY HPHONG</h1>
+        <p>Nghe nhạc trực tiếp • Tải file game nhanh gọn</p>
+    </header>
+
+    <div class="upload-box">
+        <h2>+ Thêm Tài Liệu Mới</h2>
+        
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="btnModeFile">📁 Chọn File từ thiết bị (Nghe ngay)</button>
+            <button type="button" class="mode-btn" id="btnModeUrl">🔗 Dán Link trực tiếp (MP3 / Drive / Game)</button>
+        </div>
+
+        <form id="addFileForm" class="form-grid">
+            <input type="text" id="fileName" placeholder="Tên hiển thị (VD: Vinahouse Set 2026)" required>
+            
+            <select id="fileCategory">
+                <option value="music">🎵 File Nhạc</option>
+                <option value="game">🎮 File Game</option>
+            </select>
+
+            <input type="file" id="fileInput" accept="*/*">
+            <input type="url" id="fileUrl" class="hidden" placeholder="Dán link nhạc (.mp3/.wav) hoặc link tải game...">
+
+            <button type="submit" class="btn-add">Tải Lên</button>
+        </form>
+    </div>
+
+    <div class="controls">
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">Tất cả</button>
+            <button class="tab-btn" data-filter="music">🎵 File Nhạc (Nghe trực tiếp)</button>
+            <button class="tab-btn" data-filter="game">🎮 File Game</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm tên bài nhạc, file game...">
+    </div>
+
+    <div id="fileGrid" class="file-grid"></div>
+</div>
+
+<script>
+    let db;
+    const DB_NAME = "MediaGameStorageDB";
+    const STORE_NAME = "files";
+    const AUDIO_EXT_REGEX = /\.(mp3|wav|ogg|m4a|flac|aac|wma)$/i;
+
+    function extractDriveId(url) {
+        if (!url) return null;
+        const match = url.match(/\/file\/d\/([^/]+)/) || url.match(/[?&]id=([^&]+)/);
+        return match ? match[1] : null;
+    }
+
+    // Link tải trực tiếp từ Google Drive
+    function toDirectDownloadUrl(url) {
+        const id = extractDriveId(url);
+        return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
+    }
+
+    // Link phát nhạc trực tiếp
+    function toDirectAudioUrl(url) {
+        const id = extractDriveId(url);
+        return id ? `https://drive.google.com/uc?export=open&id=${id}` : url;
+    }
+
+    const RAW_DEFAULT_ITEMS = [
+        // --- FILE NHẠC ---
+        { id: 109, name: "NST GO NHAC NGUOI - DJ HQBABI", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1e8O4pmpruyxhZILFwkYrU4pic5IIFxMc/view?usp=drive_link" },
+        { id: 110, name: "2H VIETMIX GO TOI BY HQBABI", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/16-xhyLlUzrzn_E3TL_WbmHLIUVhRPfuK/view?usp=drive_link" },
+        { id: 111, name: "FULL SET LEULEU BY HQBABI", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1bHSXo-zS6CjoelEYx7UHan4ibNrB35p-/view?usp=drive_link" },
+        { id: 112, name: "FULL MIX GÕ TƯƠI BY HQBABI", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1Sgc_w9tYXwRd6I7FEKqeR6TPiyaXjeUt/view?usp=drive_link" },
+        { id: 113, name: "NST BUON VOL2", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1tDPIXb9kdDFCup2ag6j5CdiO2O8rTIzQ/view?usp=drive_link" },
+        { id: 114, name: "NST BUON VOL3", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1oY5D7JtiWQcYsVurbhLWmQ-4_Z1ffaV7/view?usp=drive_link" },
+        { id: 115, name: "NST BUON VOL1", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1ruGz7_VSXfnx6sIedF_VdtA52zYU9yGP/view?usp=drive_link" },
+        { id: 116, name: "NST CHILL CHILL", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1aVfgzooxaAz2-rFc7YesRbbWmXLqNeBA/view?usp=drive_link" },
+        { id: 117, name: "NST GÕ TỐI VOL3 2026 HQBABI", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/18w4DxfTPw4N4wXB8TnPKFXGnIAysq-XH/view?usp=drive_link" },
+        { id: 118, name: "NST GÕ TỐI VOL1", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1Ea9czkZ2pbOZ0WFfxHCSXGuZKoHLntv-/view?usp=drive_link" },
+        { id: 119, name: "NST GÕ TỐI VOL2", category: "music", size: "Nhạc trực tiếp", rawUrl: "https://drive.google.com/file/d/1xjjbiqDFfhX3bZ6Bh-boy_dtzUaPeid0/view?usp=drive_link" },
+
+        // --- FILE GAME ---
+        { id: 101, name: "REG PC", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1pUpBfRIDv5Pv_sbnK_U7erabz-jXqQwq/view?usp=drive_link" },
+        { id: 102, name: "REG MAC DINH", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1YpERJcba-WYYUW-l5yQaYQKt50k5WXRh/view?usp=drive_link" },
+        { id: 103, name: "FILE DOC QUYEN BY HPHONG", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/15pO0sAtK8eAFPs_vFBsXJ-vuoeZt2uHe/view?usp=drive_link" },
+        { id: 104, name: "SETTING PC", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1uUHiwwCHZC3WLTGqy0xcCloHQ8NdhFV5/view?usp=drive_link" },
+        { id: 105, name: "TOOL", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1n4JALhJ27cLRdNKnss_ldcAddLh9RPBL/view?usp=drive_link" },
+        { id: 106, name: "DEFAULT MOUSEKEY", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1KWKPvTN6G0wZ8dFPdlQUqI_QIlbW8Stm/view?usp=drive_link" },
+        { id: 107, name: "FORM MOI", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1GECL9SyBFEt2tIy2SnR9h2QUJ74sUbXD/view?usp=drive_link" },
+        { id: 108, name: "KHOA HOC MAKE FILE", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1iyAW5CcEG_bymFP5tnp2VNAsAlwTeObW/view?usp=drive_link" },
+        { id: 120, name: "FULL TUT MXH", category: "game", size: "Tải trực tiếp", rawUrl: "https://drive.google.com/file/d/1K2j-xti6nf0FLnXSwSh13C7tVenaUUl3/view?usp=drive_link" }
+    ];
+
+    const DEFAULT_ITEMS = RAW_DEFAULT_ITEMS.map(item => ({
+        id: item.id,
+        name: item.name,
+        category: item.category,
+        type: "url",
+        size: item.size,
+        url: item.category === "music" ? toDirectAudioUrl(item.rawUrl) : toDirectDownloadUrl(item.rawUrl),
+        downloadUrl: toDirectDownloadUrl(item.rawUrl)
+    }));
+
+    function isMusicItem(file) {
+        if (file.category === 'music') return true;
+        if (file.blob && file.blob.type && file.blob.type.startsWith('audio/')) return true;
+        if (file.fileName && AUDIO_EXT_REGEX.test(file.fileName)) return true;
+        return false;
+    }
+
+    const request = indexedDB.open(DB_NAME, 5);
+
+    request.onupgradeneeded = (e) => {
+        db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+    };
+
+    request.onsuccess = (e) => {
+        db = e.target.result;
+        syncDefaultItems();
+    };
+
+    function syncDefaultItems() {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const getAllReq = store.getAll();
+
+        getAllReq.onsuccess = () => {
+            const existing = getAllReq.result;
+
+            existing.forEach(item => {
+                if (item.id === 9999999999999 || item.id === 1 || item.id === 2) {
+                    store.delete(item.id);
+                    return;
+                }
+                const targetCat = isMusicItem(item) ? 'music' : 'game';
+                if (item.category !== targetCat) {
+                    item.category = targetCat;
+                    store.put(item);
+                }
+            });
+
+            DEFAULT_ITEMS.forEach(def => {
+                store.put(def);
+            });
+        };
+
+        tx.oncomplete = () => renderFiles();
+    }
+
+    let uploadMode = 'file';
+    const btnModeFile = document.getElementById('btnModeFile');
+    const btnModeUrl = document.getElementById('btnModeUrl');
+    const fileInput = document.getElementById('fileInput');
+    const fileUrl = document.getElementById('fileUrl');
+    const fileNameInput = document.getElementById('fileName');
+    const fileCategorySelect = document.getElementById('fileCategory');
+
+    btnModeFile.addEventListener('click', () => {
+        uploadMode = 'file';
+        btnModeFile.classList.add('active');
+        btnModeUrl.classList.remove('active');
+        fileInput.classList.remove('hidden');
+        fileUrl.classList.add('hidden');
+        fileUrl.required = false;
+    });
+
+    btnModeUrl.addEventListener('click', () => {
+        uploadMode = 'url';
+        btnModeUrl.classList.add('active');
+        btnModeFile.classList.remove('active');
+        fileUrl.classList.remove('hidden');
+        fileInput.classList.add('hidden');
+        fileUrl.required = true;
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (!fileNameInput.value) {
+            fileNameInput.value = file.name.replace(/\.[^/.]+$/, "");
+        }
+
+        if (file.type.startsWith('audio/') || AUDIO_EXT_REGEX.test(file.name)) {
+            fileCategorySelect.value = 'music';
+        } else {
+            fileCategorySelect.value = 'game';
+        }
+    });
+
+    fileUrl.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (!val) return;
+        if (AUDIO_EXT_REGEX.test(val.split('?')[0])) {
+            fileCategorySelect.value = 'music';
+        } else {
+            fileCategorySelect.value = 'game';
+        }
+    });
+
+    function formatBytes(bytes) {
+        if (!bytes) return 'Liên kết ngoài';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    document.getElementById('addFileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = fileNameInput.value.trim();
+        const category = fileCategorySelect.value === 'music' ? 'music' : 'game';
+
+        if (uploadMode === 'file') {
+            const file = fileInput.files[0];
+            if (!file) {
+                alert("Vui lòng chọn một file từ thiết bị!");
+                return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                type: 'blob',
+                blob: file,
+                fileName: file.name,
+                size: formatBytes(file.size)
+            };
+
+            saveToDB(newItem);
+        } else {
+            const raw = fileUrl.value.trim();
+            const newItem = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                type: 'url',
+                url: category === 'music' ? toDirectAudioUrl(raw) : toDirectDownloadUrl(raw),
+                downloadUrl: toDirectDownloadUrl(raw),
+                size: category === 'music' ? 'Nhạc trực tiếp' : 'Tải trực tiếp'
+            };
+
+            saveToDB(newItem);
+        }
+    });
+
+    function saveToDB(item) {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        store.add(item);
+        tx.oncomplete = () => {
+            document.getElementById('addFileForm').reset();
+            renderFiles();
+        };
+    }
+
+    function deleteFile(id) {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        store.delete(id);
+        tx.oncomplete = () => renderFiles();
+    }
+
+    document.addEventListener('play', function(e) {
+        const audios = document.getElementsByTagName('audio');
+        for (let i = 0; i < audios.length; i++) {
+            if (audios[i] !== e.target) {
+                audios[i].pause();
+            }
+        }
+    }, true);
+
+    let currentFilter = 'all';
+    const fileGrid = document.getElementById('fileGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderFiles() {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+
+        req.onsuccess = () => {
+            const allFiles = req.result.sort((a, b) => b.id - a.id);
+            const keyword = searchInput.value.toLowerCase();
+            fileGrid.innerHTML = '';
+
+            const filtered = allFiles.filter(file => {
+                const normalizedCat = file.category === 'music' ? 'music' : 'game';
+                const matchCategory = currentFilter === 'all' || normalizedCat === currentFilter;
+                const matchSearch = file.name.toLowerCase().includes(keyword);
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                fileGrid.innerHTML = '<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">Chưa có tài liệu nào.</p>';
+                return;
+            }
+
+            filtered.forEach(file => {
+                const isMusic = file.category === 'music';
+                const blobUrl = file.type === 'blob' ? URL.createObjectURL(file.blob) : null;
+                const audioSrc = file.type === 'blob' ? blobUrl : toDirectAudioUrl(file.url);
+                const downloadHref = file.type === 'blob' ? blobUrl : (file.downloadUrl || toDirectDownloadUrl(file.url));
+                const downloadAttr = file.type === 'blob'
+                    ? `download="${file.fileName}"`
+                    : `download target="_blank" rel="noopener noreferrer"`;
+
+                const card = document.createElement('div');
+                card.className = 'file-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="badge ${isMusic ? 'music' : 'game'}">
+                                ${isMusic ? '🎵 File Nhạc' : '🎮 File Game'}
+                            </span>
+                            <span class="source-tag">${file.type === 'blob' ? 'Lưu trực tiếp' : 'Link trực tiếp'}</span>
+                        </div>
+                        <div class="file-title">${file.name}</div>
+                        <div class="file-meta">${file.size}</div>
+                        
+                        ${isMusic ? `
+                            <audio controls preload="metadata">
+                                <source src="${audioSrc}">
+                                Trình duyệt không hỗ trợ phát nhạc.
+                            </audio>
+                        ` : ''}
+                    </div>
+                    <div class="card-actions">
+                        <a href="${downloadHref}" ${downloadAttr} class="btn-download ${isMusic ? 'music-btn' : ''}">
+                            ${isMusic ? '⬇ Tải nhạc về' : '⬇ Tải file ngay'}
+                        </a>
+                        <button class="btn-delete" onclick="deleteFile(${file.id})" title="Xóa">✕</button>
+                    </div>
+                `;
+                fileGrid.appendChild(card);
+            });
+        };
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderFiles();
+        });
+    });
+
+    searchInput.addEventListener('input', renderFiles);
+</script>
+
+</body>
+</html>
